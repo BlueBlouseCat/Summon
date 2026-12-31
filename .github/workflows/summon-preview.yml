@@ -2,18 +2,19 @@ name: Summon 1.0.0 preview
 # 仅发布已校验的这一个体验版，后续标签不会自动发布。
 on:
   push:
-    tags: ['v1.0.0']
+    branches: ['main']
+    paths: ['.github/workflows/summon-preview.yml']
 permissions:
   contents: write
 jobs:
   release:
-    if: github.repository == 'BlueBlouseCat/Summon' && github.event.created
+    if: github.repository == 'BlueBlouseCat/Summon' && github.event.before == 'ac611db4bb36c55bb57bda20f37fca81357800f8'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
       - name: 下载并核对标签中的构建包
         run: |
-          curl --fail --location --retry 5 --retry-all-errors --output Summon.zip "https://raw.githubusercontent.com/BlueBlouseCat/Summon/$GITHUB_SHA/Summon.zip"
+          curl --fail --location --retry 5 --retry-all-errors --output Summon.zip "https://raw.githubusercontent.com/BlueBlouseCat/Summon/ac611db4bb36c55bb57bda20f37fca81357800f8/Summon.zip"
           echo 'ec4f81262fe1e7b37a43d20df67dbc9a22e392c7d5a370c40b5e69984e0f4551  Summon.zip' | sha256sum --check -
       - name: 发布体验版
         env:
